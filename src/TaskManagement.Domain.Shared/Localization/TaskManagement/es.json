@@ -37,6 +37,14 @@
     "Unspecified": "Sistema",
     "SeeAllUsers": "Ver todos los usuarios",
     "TakePhoto": "Tomar foto",
-    "ChoosePhoto": "Escoge una foto"
+    "ChoosePhoto": "Escoge una foto",
+
+    "Permission:TaskManagement": "Task Management",
+    "Permission:WorkTasks": "Work Task Management",
+    "Permission:WorkTasks.Create": "Create work tasks",
+    "Permission:WorkTasks.Edit": "Edit work tasks",
+    "Permission:WorkTasks.Delete": "Delete work tasks",
+    "Permission:WorkTasks.View": "View work tasks",
+    "Permission:WorkTasks.ChangeStatus": "Change Status work tasks"
   }
 }

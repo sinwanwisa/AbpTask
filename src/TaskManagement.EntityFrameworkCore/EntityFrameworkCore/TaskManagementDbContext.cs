@@ -84,9 +84,30 @@ public class TaskManagementDbContext :
 
         builder.Entity<WorkTask>(b =>
         {
-            b.ToTable(TaskManagementConsts.DbTablePrefix + "WorkTask", TaskManagementConsts.DbSchema);
-            b.ConfigureByConvention(); //auto configure for the base class props
-            //...
+            b.ToTable(
+                TaskManagementConsts.DbTablePrefix + "WorkTasks",
+                TaskManagementConsts.DbSchema
+            );
+
+            b.ConfigureByConvention();
+
+            b.Property(x => x.Title)
+                .IsRequired()
+                .HasMaxLength(256);
+
+            b.Property(x => x.Description)
+                .HasMaxLength(1024);
+
+            b.Property(x => x.Priority)
+                .IsRequired();
+
+            b.Property(x => x.Status)
+                .IsRequired();
+
+            b.HasIndex(x => new { x.TenantId, x.Status });
+            b.HasIndex(x => new { x.TenantId, x.Priority });
+            b.HasIndex(x => new { x.TenantId, x.AssignedUserId });
         });
+
     }
 }

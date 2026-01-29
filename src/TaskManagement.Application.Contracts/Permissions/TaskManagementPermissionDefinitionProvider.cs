@@ -1,18 +1,46 @@
 using TaskManagement.Localization;
 using Volo.Abp.Authorization.Permissions;
 using Volo.Abp.Localization;
-using Volo.Abp.MultiTenancy;
 
 namespace TaskManagement.Permissions;
 
-public class TaskManagementPermissionDefinitionProvider : PermissionDefinitionProvider
+public class TaskManagementPermissionDefinitionProvider
+    : PermissionDefinitionProvider
 {
     public override void Define(IPermissionDefinitionContext context)
     {
-        var myGroup = context.AddGroup(TaskManagementPermissions.GroupName);
+        var taskGroup = context.AddGroup(
+            TaskManagementPermissions.GroupName,
+            L("Permission:WorkTasks")
+        );
+        taskGroup.AddPermission(
+           TaskManagementPermissions.WorkTasks.Default,
+           L("Permission:WorkTasks")
+       );
+     
 
-        //Define your own permissions here. Example:
-        //myGroup.AddPermission(TaskManagementPermissions.MyPermission1, L("Permission:MyPermission1"));
+        taskGroup.AddPermission(
+            TaskManagementPermissions.WorkTasks.Create,
+            L("Permission:WorkTasks.Create")
+        );
+
+        taskGroup.AddPermission(
+            TaskManagementPermissions.WorkTasks.Edit,
+            L("Permission:WorkTasks.Edit")
+        );
+        taskGroup.AddPermission(
+         TaskManagementPermissions.WorkTasks.Delete,
+         L("Permission:WorkTasks.Delete")
+     );
+        taskGroup.AddPermission(
+    TaskManagementPermissions.WorkTasks.View,
+    L("Permission:WorkTasks.View")
+);
+
+        taskGroup.AddPermission(
+            TaskManagementPermissions.WorkTasks.ChangeStatus,
+            L("Permission:WorkTasks.ChangeStatus")
+        );
     }
 
     private static LocalizableString L(string name)
