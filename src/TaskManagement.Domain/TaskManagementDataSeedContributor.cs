@@ -6,19 +6,13 @@ using Volo.Abp.Identity;
 
 namespace TaskManagement;
 
-public class TaskManagementDataSeedContributor
-    : IDataSeedContributor, ITransientDependency
+public class TaskManagementDataSeedContributor(
+    IIdentityRoleRepository roleRepository,
+    IdentityUserManager userManager)
+        : IDataSeedContributor, ITransientDependency
 {
-    private readonly IIdentityRoleRepository _roleRepository;
-    private readonly IdentityUserManager _userManager;
-
-    public TaskManagementDataSeedContributor(
-        IIdentityRoleRepository roleRepository,
-        IdentityUserManager userManager)
-    {
-        _roleRepository = roleRepository;
-        _userManager = userManager;
-    }
+    private readonly IIdentityRoleRepository _roleRepository = roleRepository;
+    private readonly IdentityUserManager _userManager = userManager;
 
     public async Task SeedAsync(DataSeedContext context)
     {

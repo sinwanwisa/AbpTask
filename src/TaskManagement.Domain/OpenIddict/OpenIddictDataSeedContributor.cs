@@ -1,8 +1,8 @@
-﻿using System;
+﻿using Microsoft.Extensions.Configuration;
+using OpenIddict.Abstractions;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Configuration;
-using OpenIddict.Abstractions;
 using Volo.Abp.Data;
 using Volo.Abp.DependencyInjection;
 using Volo.Abp.OpenIddict;
@@ -15,6 +15,7 @@ namespace TaskManagement.OpenIddict;
 /* Creates initial data that is needed to property run the application
  * and make client-to-server communication possible.
  */
+
 public class OpenIddictDataSeedContributor : OpenIddictDataSeedContributorBase, IDataSeedContributor, ITransientDependency
 {
     public OpenIddictDataSeedContributor(
@@ -36,10 +37,10 @@ public class OpenIddictDataSeedContributor : OpenIddictDataSeedContributorBase, 
 
     private async Task CreateScopesAsync()
     {
-        await CreateScopesAsync(new OpenIddictScopeDescriptor 
+        await CreateScopesAsync(new OpenIddictScopeDescriptor
         {
-            Name = "TaskManagement", 
-            DisplayName = "TaskManagement API", 
+            Name = "TaskManagement",
+            DisplayName = "TaskManagement API",
             Resources = { "TaskManagement" }
         });
     }
@@ -56,7 +57,6 @@ public class OpenIddictDataSeedContributor : OpenIddictDataSeedContributorBase, 
         };
 
         var configurationSection = Configuration.GetSection("OpenIddict:Applications");
-
 
         //Console Test / Angular Client
         var consoleAndAngularClientId = configurationSection["TaskManagement_App:ClientId"];
@@ -86,12 +86,6 @@ public class OpenIddictDataSeedContributor : OpenIddictDataSeedContributorBase, 
             );
         }
 
-        
-        
-
-
-
-
         // Swagger Client
         var swaggerClientId = configurationSection["TaskManagement_Swagger:ClientId"];
         if (!swaggerClientId.IsNullOrWhiteSpace())
@@ -112,7 +106,5 @@ public class OpenIddictDataSeedContributor : OpenIddictDataSeedContributorBase, 
                 logoUri: "/images/clients/swagger.svg"
             );
         }
-
-
     }
 }

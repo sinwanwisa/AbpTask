@@ -5,5 +5,4 @@ namespace TaskManagement.Localization;
 [LocalizationResourceName("TaskManagement")]
 public class TaskManagementResource
 {
-
 }

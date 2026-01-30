@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace TaskManagement.WorkTasks
+﻿namespace TaskManagement.WorkTasks
 {
     public enum TaskPriority
     {
         Low = 0,
         Medium = 1,
-        High = 2 
+        High = 2
     }
 }

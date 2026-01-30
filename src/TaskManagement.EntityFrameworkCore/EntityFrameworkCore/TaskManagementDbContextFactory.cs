@@ -1,24 +1,25 @@
-﻿using System;
-using System.IO;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
+using System;
+using System.IO;
 
 namespace TaskManagement.EntityFrameworkCore;
 
 /* This class is needed for EF Core console commands
  * (like Add-Migration and Update-Database commands) */
+
 public class TaskManagementDbContextFactory : IDesignTimeDbContextFactory<TaskManagementDbContext>
 {
     public TaskManagementDbContext CreateDbContext(string[] args)
     {
         var configuration = BuildConfiguration();
-        
+
         TaskManagementEfCoreEntityExtensionMappings.Configure();
 
         var builder = new DbContextOptionsBuilder<TaskManagementDbContext>()
             .UseSqlite(configuration.GetConnectionString("Default"));
-        
+
         return new TaskManagementDbContext(builder.Options);
     }
 

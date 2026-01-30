@@ -11,6 +11,7 @@ namespace TaskManagement.Samples;
  * (like IIdentityUserAppService here).
  * Only test your own application services.
  */
+
 public abstract class SampleAppServiceTests<TStartupModule> : TaskManagementApplicationTestBase<TStartupModule>
     where TStartupModule : IAbpModule
 {

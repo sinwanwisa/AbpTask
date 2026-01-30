@@ -4,5 +4,4 @@ namespace TaskManagement;
 
 public class TaskManagementWebCollection : TaskManagementEntityFrameworkCoreCollectionFixtureBase
 {
-
 }

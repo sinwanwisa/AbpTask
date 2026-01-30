@@ -1,6 +1,6 @@
-﻿using System;
+﻿using Shouldly;
+using System;
 using System.Threading.Tasks;
-using Shouldly;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Identity;
 using Xunit;
@@ -11,6 +11,7 @@ namespace TaskManagement.EntityFrameworkCore.Samples;
  * Normally, you don't test ABP framework code
  * Only test your custom repository methods.
  */
+
 [Collection(TaskManagementTestConsts.CollectionDefinitionName)]
 public class SampleRepositoryTests : TaskManagementEntityFrameworkCoreTestBase
 {
@@ -29,12 +30,12 @@ public class SampleRepositoryTests : TaskManagementEntityFrameworkCoreTestBase
          */
         await WithUnitOfWorkAsync(async () =>
         {
-                //Act
-                var adminUser = await _appUserRepository
-                .FirstOrDefaultAsync(u => u.UserName == "admin");
+            //Act
+            var adminUser = await _appUserRepository
+            .FirstOrDefaultAsync(u => u.UserName == "admin");
 
-                //Assert
-                adminUser.ShouldNotBeNull();
+            //Assert
+            adminUser.ShouldNotBeNull();
         });
     }
 }

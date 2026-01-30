@@ -1,7 +1,7 @@
-﻿using Volo.Abp.Ui.Branding;
-using Volo.Abp.DependencyInjection;
-using Microsoft.Extensions.Localization;
+﻿using Microsoft.Extensions.Localization;
 using TaskManagement.Localization;
+using Volo.Abp.DependencyInjection;
+using Volo.Abp.Ui.Branding;
 
 namespace TaskManagement.Web;
 

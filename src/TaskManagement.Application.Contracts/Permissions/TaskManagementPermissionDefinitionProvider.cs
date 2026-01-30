@@ -17,7 +17,6 @@ public class TaskManagementPermissionDefinitionProvider
            TaskManagementPermissions.WorkTasks.Default,
            L("Permission:WorkTasks")
        );
-     
 
         taskGroup.AddPermission(
             TaskManagementPermissions.WorkTasks.Create,
@@ -34,6 +33,7 @@ public class TaskManagementPermissionDefinitionProvider
      );
         taskGroup.AddPermission(
     TaskManagementPermissions.WorkTasks.View,
+
     L("Permission:WorkTasks.View")
 );
 

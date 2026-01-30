@@ -8,5 +8,4 @@ namespace TaskManagement;
 )]
 public class TaskManagementApplicationTestModule : AbpModule
 {
-
 }

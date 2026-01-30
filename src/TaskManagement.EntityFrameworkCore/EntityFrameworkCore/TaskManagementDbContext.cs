@@ -29,6 +29,7 @@ public class TaskManagementDbContext :
     /* Add DbSet properties for your Aggregate Roots / Entities here. */
 
     public DbSet<WorkTask> WorkTask { get; set; }
+
     #region Entities from the modules
 
     /* Notice: We only implemented IIdentityProDbContext and ISaasDbContext
@@ -44,6 +45,7 @@ public class TaskManagementDbContext :
 
     // Identity
     public DbSet<IdentityUser> Users { get; set; }
+
     public DbSet<IdentityRole> Roles { get; set; }
     public DbSet<IdentityClaimType> ClaimTypes { get; set; }
     public DbSet<OrganizationUnit> OrganizationUnits { get; set; }
@@ -54,14 +56,14 @@ public class TaskManagementDbContext :
 
     // Tenant Management
     public DbSet<Tenant> Tenants { get; set; }
+
     public DbSet<TenantConnectionString> TenantConnectionStrings { get; set; }
 
-    #endregion
+    #endregion Entities from the modules
 
     public TaskManagementDbContext(DbContextOptions<TaskManagementDbContext> options)
         : base(options)
     {
-
     }
 
     protected override void OnModelCreating(ModelBuilder builder)
@@ -108,6 +110,5 @@ public class TaskManagementDbContext :
             b.HasIndex(x => new { x.TenantId, x.Priority });
             b.HasIndex(x => new { x.TenantId, x.AssignedUserId });
         });
-
     }
 }

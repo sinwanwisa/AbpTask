@@ -1,2 +1,3 @@
 ﻿using System.Runtime.CompilerServices;
-[assembly:InternalsVisibleToAttribute("TaskManagement.Application.Tests")]
+
+[assembly: InternalsVisibleToAttribute("TaskManagement.Application.Tests")]

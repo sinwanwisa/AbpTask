@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace TaskManagement.WorkTasks
+﻿namespace TaskManagement.WorkTasks
 {
     public enum TaskStatus
     {

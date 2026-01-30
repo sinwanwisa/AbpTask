@@ -1,9 +1,7 @@
-﻿using TaskManagement.EntityFrameworkCore;
-using Xunit;
+﻿using Xunit;
 
 namespace TaskManagement.EntityFrameworkCore;
 
 public class TaskManagementEntityFrameworkCoreCollectionFixtureBase : ICollectionFixture<TaskManagementEntityFrameworkCoreFixture>
 {
-
 }

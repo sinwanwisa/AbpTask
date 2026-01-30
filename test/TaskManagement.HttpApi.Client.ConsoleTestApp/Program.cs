@@ -1,22 +1,22 @@
-﻿using System;
-using System.Threading.Tasks;
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using System;
+using System.Threading.Tasks;
 using Volo.Abp;
 
 namespace TaskManagement.HttpApi.Client.ConsoleTestApp;
 
-class Program
+internal class Program
 {
-    static async Task Main(string[] args)
+    private static async Task Main(string[] args)
     {
         using (var application = await AbpApplicationFactory.CreateAsync<TaskManagementConsoleApiClientModule>(options =>
         {
-           var builder = new ConfigurationBuilder();
-           builder.AddJsonFile("appsettings.json", false);
-           builder.AddJsonFile("appsettings.secrets.json", true);
-           options.Services.ReplaceConfiguration(builder.Build());
-           options.UseAutofac();
+            var builder = new ConfigurationBuilder();
+            builder.AddJsonFile("appsettings.json", false);
+            builder.AddJsonFile("appsettings.secrets.json", true);
+            options.Services.ReplaceConfiguration(builder.Build());
+            options.UseAutofac();
         }))
         {
             await application.InitializeAsync();

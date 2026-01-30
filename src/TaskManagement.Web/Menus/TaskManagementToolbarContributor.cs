@@ -1,8 +1,8 @@
-﻿using System.Threading.Tasks;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
+using System.Threading.Tasks;
+using TaskManagement.Web.Components.Toolbar.LoginLink;
 using Volo.Abp.AspNetCore.Mvc.UI.Theme.Shared.Toolbars;
 using Volo.Abp.Users;
-using TaskManagement.Web.Components.Toolbar.LoginLink;
 
 namespace TaskManagement.Web.Menus;
 
@@ -19,7 +19,7 @@ public class TaskManagementToolbarContributor : IToolbarContributor
         {
             context.Toolbar.Items.Add(new ToolbarItem(typeof(LoginLinkViewComponent)));
         }
-		
+
         return Task.CompletedTask;
     }
 }
